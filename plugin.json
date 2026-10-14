@@ -1,0 +1,9 @@
+{
+  "id": "power-timer",
+  "name": "Power Timer",
+  "description": "Shut down, restart, sleep, hibernate or lock the PC after a delay or at a time.",
+  "icon": "Power",
+  "color": "#f43f5e",
+  "version": "1.0.0",
+  "minDeck": "0.8.0"
+}
