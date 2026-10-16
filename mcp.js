@@ -1,4 +1,4 @@
-// plugins/power-timer/src/mcp.ts
+// src/mcp.ts
 var module = "power-timer";
 function register(server, deck) {
   const { z, ok, weekday, readJson, writeJson, newId, nextFire } = deck;
