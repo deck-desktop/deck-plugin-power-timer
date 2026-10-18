@@ -4,6 +4,6 @@
   "description": "Shut down, restart, sleep, hibernate or lock the PC after a delay or at a time.",
   "icon": "Power",
   "color": "#f43f5e",
-  "version": "1.0.1",
-  "minDeck": "1.5.0"
+  "version": "1.1.0",
+  "minDeck": "1.6.0"
 }
