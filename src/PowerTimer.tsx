@@ -53,15 +53,13 @@ export default function PowerTimer() {
                         type="button"
                         whileTap={{ scale: 0.96 }}
                         onClick={() => setAction(a.value)}
-                        className="relative flex flex-col items-center gap-1.5 rounded-lg border py-2.5 transition-colors"
-                        style={{
-                          borderColor: active ? "var(--accent)" : "var(--border-subtle)",
-                          background: active ? "var(--accent-soft)" : "var(--bg-elev)",
-                          color: active ? "var(--text-primary)" : "var(--text-secondary)",
-                        }}
+                        // The picked action is a toggle that is on: accent-soft with the accent ring.
+                        className={"relative flex flex-col items-center gap-1.5 rounded-lg border py-2.5 transition-colors " +
+                          (active ? "border-transparent text-text-primary" : "border-subtle bg-elev text-text-secondary hover:border-strong hover:text-text-primary")}
+                        style={active ? { background: "var(--accent-soft)", boxShadow: "inset 0 0 0 1px var(--accent)" } : undefined}
                       >
                         <Icon size={18} strokeWidth={active ? 2.2 : 1.8} />
-                        <span className="text-[10px] font-medium leading-none">{a.label}</span>
+                        <span className="text-[11px] font-medium leading-none">{a.label}</span>
                       </motion.button>
                     );
                   })}
@@ -76,7 +74,7 @@ export default function PowerTimer() {
         </div>
 
         {/* Active | History — stacked below the composer. */}
-        <div className="flex min-h-0 flex-col border-t border-subtle pt-5">
+        <div className="flex min-h-0 flex-col pt-1">
           <Tabs
             value={tab}
             onChange={setTab}
