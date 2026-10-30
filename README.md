@@ -17,20 +17,19 @@ Sleep may hibernate instead if hibernation is enabled on the PC.
 
 ## Warning
 
-Before a timer fires, Deck warns you, as chosen in Settings > Plugins > Power Timer:
+Before a timer fires, Deck warns you, as chosen in Deck's Settings > General > Timers:
 
-- **Toast**: a Deck notification with **Cancel**, and a Windows notification while Deck is not in
+- **Notification**: a Deck notification with **Cancel**, and a Windows notification while Deck is not in
   front.
 - **Open window**: Deck's window comes to the front.
 - **None**.
 
-The same page sets how many minutes ahead (1 to 15); both settings are shared with App Timer.
+The same place sets how many minutes ahead (1 to 15); both apply to App Timer as well.
 With the tab open, a dialog also offers **Cancel**, **Dismiss** (it still happens) and **Do it now**.
 
 ## Your data
 
-Timers are kept in `data\power-timer\` in Deck's config folder, and the history of fired timers
-in `data\deck\history.json`, shared with App Timer.
+Timers and the history of fired ones are kept in `data\power-timer\` in Deck's config folder.
 
 ## For agents
 
