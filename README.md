@@ -1,35 +1,39 @@
-# Power Timer
+# Power Timer for Deck
 
-Shut down, restart, sleep, hibernate or lock the PC after a delay or at a time.
+Shut down, restart, sleep, hibernate or lock the PC after a delay or at a time. Open it from the
+**+** beside your tabs and choose **Power Timer**.
 
-Split out of the Schedules plugin, which had Startup, App Timer and Power Timer as tabs. App Timer and Power Timer each carry their own copy of the timer code (the form, the list, the warning, history and `scheduler.ts`), because each is published as a repository that has to build on its own; a fix to one belongs in the other too.
+![Power Timer](docs/screenshot.png)
 
-## What it exports
+## Timers
 
-| Export | Where it renders |
-|---|---|
-| `default` | the tab |
-| `Settings` | the warning before a timer fires (shared with App Timer) |
-| `mcp` | adding and cancelling power timers, for an agent |
+- Pick the action, then **In N min** for a countdown or **At time** for a clock time. An At time
+  timer can repeat on the days you tick.
+- Deck's background scheduler fires the timers, so they fire with the tab closed.
+- **Active** lists the timers waiting, each with its countdown and a cancel button.
+- **History** lists what has fired, with **Repeat** to set the same timer again.
 
-## Checks
+Sleep may hibernate instead if hibernation is enabled on the PC.
 
-```sh
-node plugins/power-timer/scheduler.check.mjs
-```
+## Warning
 
-Working out when a timer next fires, classifying it, and the countdown - the arithmetic that
-decides whether a timer is right.
+Before a timer fires, Deck warns you, as chosen in Settings > Plugins > Power Timer:
 
-## Build
+- **Toast**: a Deck notification with **Cancel**, and a Windows notification while Deck is not in
+  front.
+- **Open window**: Deck's window comes to the front.
+- **None**.
 
-```sh
-node plugins/power-timer/build.mjs
-```
+The same page sets how many minutes ahead (1 to 15); both settings are shared with App Timer.
+With the tab open, a dialog also offers **Cancel**, **Dismiss** (it still happens) and **Do it now**.
 
-See [../README.md](../README.md) for how the build and the shims work.
+## Your data
 
-## Install
+Timers are kept in `data\power-timer\` in Deck's config folder, and the history of fired timers
+in `data\deck\history.json`, shared with App Timer.
 
-Copy `plugin.json`, `plugin.js` and `mcp.js` into `%APPDATA%\Deck\plugins\power-timer\` (`Deck-Dev` for a
-debug build) and restart Deck.
+## For agents
+
+The plugin adds `deck_add_power_timer` and `deck_cancel_power_timer` to Deck's MCP server: set a
+power action after a number of minutes or at a time, on chosen days if it repeats, and cancel one
+by its id.
