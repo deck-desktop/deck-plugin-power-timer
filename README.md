@@ -33,6 +33,6 @@ Timers and the history of fired ones are kept in `data\power-timer\` in Deck's c
 
 ## For agents
 
-The plugin adds `deck_add_power_timer` and `deck_cancel_power_timer` to Deck's MCP server: set a
+The plugin adds `add_power_timer` and `cancel_power_timer` to Deck's MCP server: set a
 power action after a number of minutes or at a time, on chosen days if it repeats, and cancel one
 by its id.

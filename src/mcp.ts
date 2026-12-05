@@ -1,6 +1,6 @@
 // The agent-facing tools for this plugin's timers, in the `power-timer` file.
 //
-// Named for this plugin (deck_add_power_timer) rather than the deck_add_timer they were when App
+// Named for this plugin (add_power_timer) rather than the add_timer they were when App
 // Timer and Power Timer were one Schedules plugin: two plugins registering the same tool name
 // would collide in the MCP server.
 //
@@ -14,7 +14,7 @@ export function register(server: McpServer, deck: DeckMcp) {
   const { z, ok, weekday, readJson, writeJson, newId, nextFire } = deck;
 
   server.tool(
-    "deck_add_power_timer",
+    "add_power_timer",
     "Schedule a power action: shutdown, restart, sleep, hibernate or lock. " +
       "Either delayMinutes (one-time) OR atTime 'HH:mm'. Recurring needs atTime + days.",
     {
@@ -53,8 +53,8 @@ export function register(server: McpServer, deck: DeckMcp) {
   );
 
   server.tool(
-    "deck_cancel_power_timer",
-    "Cancel a timer by id (from deck_list).",
+    "cancel_power_timer",
+    "Cancel a timer by id (from schedules_list).",
     { id: z.string() },
     async ({ id }) => {
       const f = readJson<JobFile>(module, { jobs: [] });
