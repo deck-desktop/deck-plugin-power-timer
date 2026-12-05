@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 (unreleased)
+
+- Its MCP tools lost the `deck_` prefix: `add_power_timer`, `cancel_power_timer` (was
+  `deck_add_power_timer`, `deck_cancel_power_timer`). An "always allow" rule saved for an old name
+  needs adding again. Needs Deck 1.24.0.
+
 ## 1.2.0 (2026-10-30)
 
 - A licence, this changelog, a README rewritten with a screenshot, and the permissions it uses
