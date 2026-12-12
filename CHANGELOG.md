@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.0 (unreleased)
+## 1.3.0 (2026-12-12)
 
 - Its MCP tools lost the `deck_` prefix: `add_power_timer`, `cancel_power_timer` (was
   `deck_add_power_timer`, `deck_cancel_power_timer`). An "always allow" rule saved for an old name
