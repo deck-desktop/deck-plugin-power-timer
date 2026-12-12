@@ -3,7 +3,7 @@ var module = "power-timer";
 function register(server, deck) {
   const { z, ok, weekday, readJson, writeJson, newId, nextFire } = deck;
   server.tool(
-    "deck_add_power_timer",
+    "add_power_timer",
     "Schedule a power action: shutdown, restart, sleep, hibernate or lock. Either delayMinutes (one-time) OR atTime 'HH:mm'. Recurring needs atTime + days.",
     {
       target: z.string().describe("shutdown, restart, sleep, hibernate or lock"),
@@ -48,8 +48,8 @@ function register(server, deck) {
     }
   );
   server.tool(
-    "deck_cancel_power_timer",
-    "Cancel a timer by id (from deck_list).",
+    "cancel_power_timer",
+    "Cancel a timer by id (from schedules_list).",
     { id: z.string() },
     async ({ id }) => {
       const f = readJson(module, { jobs: [] });
